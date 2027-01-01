@@ -1,4 +1,5 @@
 #include <gkstring.h>
+char *NameOfDomain(Stemtype);
 
 
 gk_string *

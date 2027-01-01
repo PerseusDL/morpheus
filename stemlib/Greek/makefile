@@ -1,5 +1,5 @@
 CC= gcc
-CFLAGS= -O2
+CFLAGS= -O2 -std=gnu89 -Wno-implicit-function-declaration
 LSJDIR=/local/text/lsj
 
 STEMPROG= stemsrc/stripref stemsrc/zapfirstf stemsrc/headnolen \
@@ -8,7 +8,7 @@ STEMPROG= stemsrc/stripref stemsrc/zapfirstf stemsrc/headnolen \
 # Get all noms files, but without emacs backups
 nomsrc= $(filter-out %~,$(wildcard stemsrc/nom.* stemsrc/nom[0-9]*))
 
-all: $(STEMPROG) ends noms vbs deriv 
+all: $(STEMPROG) ends deriv noms vbs
 
 ends: nends vends
 

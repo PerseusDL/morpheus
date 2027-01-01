@@ -1,5 +1,6 @@
+include ../compat.mk
 INCLUDE=../includes
-CFLAGS= -O2 -I${INCLUDE}  
+CFLAGS= -O2 -I${INCLUDE} ${COMPAT_CFLAGS}
 RM=rm
 ENDLIB=gkends.a
 CC=cc
