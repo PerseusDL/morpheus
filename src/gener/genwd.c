@@ -46,7 +46,7 @@ GenDictEntry(Gkword,dentry)
 
 	for(formcnt=0;workword_of((gkforms+formcnt))[0];formcnt++) ;
 
-        qsort(gkforms,formcnt,sizeof * gkforms,CompGkForms);	
+        qsort(gkforms,formcnt,sizeof * gkforms,(int (*)(const void *, const void *))CompGkForms);	
 
 	stripmetachars(workword_of(gkforms));
 /*	printf("workword:%s\n", workword_of(gkforms) );*/

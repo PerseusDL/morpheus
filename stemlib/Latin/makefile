@@ -1,6 +1,6 @@
 LSDIR=/local/text/ls
 
-all: ends noms vbs deriv
+all: ends deriv noms vbs
 
 ends: nends vends
 

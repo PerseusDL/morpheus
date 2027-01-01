@@ -1,3 +1,4 @@
+include ../compat.mk
 LEX=flex
 INCLUDE=../includes
 MORPHLIB= ../morphlib/morphlib.a
@@ -13,11 +14,16 @@ CC=cc
 CC=gcc
 #CFLAGS= -O -I${INCLUDE}   -g
 #CFLAGS= -O -I${INCLUDE}   -Wstrict-prototypes   -Wmissing-prototypes
-CFLAGS= -O2 -I${INCLUDE}   
+CFLAGS= -O2 -I${INCLUDE} ${COMPAT_CFLAGS}
 LINTFLAGS= -I${INCLUDE} -DDEBUG
 RM=/bin/rm -f
 
+# macOS ships the lex library as libl rather than libfl
+ifeq ($(shell uname -s),Darwin)
+LOADLIBES= -ll
+else
 LOADLIBES= -lfl
+endif
 
 ALL=gkdict.a indexcomps indexnoms indexvbs  newlems newlems2 setquant splitlems splitlat latvb conj1 combitype latnom fixhesc fixgend
 

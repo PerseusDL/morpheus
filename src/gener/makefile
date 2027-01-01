@@ -1,3 +1,4 @@
+include ../compat.mk
 INCLUDE=../includes
 MORPHLIB= ../morphlib/morphlib.a
 GREEKLIB= ../greeklib/greeklib.a
@@ -11,7 +12,7 @@ GENEROBJ= genwd.o
 CC=cc
 CC=gcc
 #CFLAGS= -O -I${INCLUDE}   -g
-CFLAGS= -O2 -I${INCLUDE}
+CFLAGS= -O2 -I${INCLUDE} ${COMPAT_CFLAGS}
 LINTFLAGS= -I${INCLUDE} -DDEBUG
 RM=/bin/rm
 CONJOBJ= conjmain.o conjsys.o combconj.o ppasstype.o

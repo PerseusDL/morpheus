@@ -1,8 +1,9 @@
+include ../compat.mk
 
 LEXLIB = -lfl
 
 INCLUDE=../includes
-CFLAGS= -O2 -I${INCLUDE}
+CFLAGS= -O2 -I${INCLUDE} ${COMPAT_CFLAGS}
 RM=rm
 CC=cc
 CC=gcc
